@@ -346,13 +346,6 @@ export default function Partners() {
           <Button variant="outline" size="sm" onClick={() => setShowAssistedModal(true)}>
             + Assisted Onboarding (Enrol for Seller)
           </Button>
-          <div className="flex rounded-lg bg-white p-1 text-[13px]">
-            {(["partner", "buyer"] as const).map((t) => (
-              <button key={t} onClick={() => setTab(t)} className={"rounded-lg px-3.5 py-1.5 " + (tab === t ? "bg-night text-white" : "text-muted")}>
-                {t === "partner" ? "Partners" : "Buyers"} · {db.companies.filter((c) => c.kind === t).length}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -863,6 +856,16 @@ export default function Partners() {
       </Dialog>
 
       <section className="overflow-x-auto rounded-lg bg-white p-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-medium">Deals &amp; Payments Summary</h2>
+          <div className="flex rounded-lg bg-mist p-1 text-[13px]">
+            {(["partner", "buyer"] as const).map((t) => (
+              <button key={t} onClick={() => setTab(t)} className={"rounded-lg px-3.5 py-1.5 " + (tab === t ? "bg-night text-white" : "text-muted")}>
+                {t === "partner" ? "Partners" : "Buyers"} · {db.companies.filter((c) => c.kind === t).length}
+              </button>
+            ))}
+          </div>
+        </div>
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead><tr className="border-b border-line text-xs font-medium uppercase tracking-[0.06em] text-subtle">
             <th className="pb-3">{tab === "partner" ? "Partner" : "Buyer"}</th><th className="pb-3">{tab === "partner" ? "Products" : "Requests"}</th><th className="pb-3">Live deals</th><th className="pb-3">{tab === "partner" ? "Standing" : "Advisor"}</th><th className="pb-3 text-right">{tab === "partner" ? "Paid out" : "Invoiced"}</th>

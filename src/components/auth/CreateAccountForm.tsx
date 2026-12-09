@@ -444,7 +444,7 @@ export function CreateAccountForm() {
               >
                 Open {mode === "buy" ? "Buyer" : "Partner"} portal <Icon name="arrowRight" size={16} />
               </button>
-              <Link href="/products" className="inline-flex h-12 items-center rounded-lg border border-line px-6 text-[15px] font-medium text-ink">
+              <Link href="/solutions" className="inline-flex h-12 items-center rounded-lg border border-line px-6 text-[15px] font-medium text-ink">
                 Browse catalogue
               </Link>
             </div>
